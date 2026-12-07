@@ -52,6 +52,6 @@ public interface DustConsts {
 	}
 
 	enum DustThreadAction {
-		SetAnchor, Connect, ReleaseSuccess, ReleaseFailure
+		SetAnchor, Connect, // ReleaseSuccess, ReleaseFailure
 	}
 }

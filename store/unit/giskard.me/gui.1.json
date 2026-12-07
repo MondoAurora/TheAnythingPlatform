@@ -372,18 +372,6 @@
 			}
 		},
 		{
-			"id": "giskard.me/gui.1$TextModeFormatted",
-			"type": "giskard.me/mind.1$Tag"
-		},
-		{
-			"id": "giskard.me/gui.1$TextModeMultiLine",
-			"type": "giskard.me/mind.1$Tag"
-		},
-		{
-			"id": "giskard.me/gui.1$TextModeSingleLine",
-			"type": "giskard.me/mind.1$Tag"
-		},
-		{
 			"id": "giskard.me/gui.1$TextMultiLine",
 			"type": "giskard.me/mind.1$Tag",
 			"attributes": {

@@ -241,7 +241,7 @@
 			"relationships": {
 				"giskard.me/misc.1$target": {
 					"data": {
-						"id": "giskard.me/gui.1$TextModeFormatted",
+						"id": "giskard.me/gui.1$TextFormatted",
 						"type": "giskard.me/mind.1$Tag"
 					}
 				}
@@ -256,7 +256,7 @@
 			"relationships": {
 				"giskard.me/misc.1$target": {
 					"data": {
-						"id": "giskard.me/gui.1$TextModeMultiLine",
+						"id": "giskard.me/gui.1$TextMultiLine",
 						"type": "giskard.me/mind.1$Tag"
 					}
 				}
@@ -271,7 +271,7 @@
 			"relationships": {
 				"giskard.me/misc.1$target": {
 					"data": {
-						"id": "giskard.me/gui.1$TextModeSingleLine",
+						"id": "giskard.me/gui.1$TextSingleLine",
 						"type": "giskard.me/mind.1$Tag"
 					}
 				}

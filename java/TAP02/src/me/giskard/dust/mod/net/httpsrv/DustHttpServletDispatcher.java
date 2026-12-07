@@ -66,7 +66,7 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 				return;
 			}
 
-//			synchronized (hRelay) 
+			synchronized (hRelay) 
 			{ // quick and dirty
 				Dust.access(DustAccess.Set, url, hRelay, HANDLE_STREAM_ATT_URL);
 				Dust.access(DustAccess.Set, pathInfo, hRelay, HANDLE_NET_ATT_SRVCALL_PATHINFO);
@@ -115,7 +115,7 @@ class DustHttpServletDispatcher extends HttpServlet implements DustNetConsts, Du
 		} catch (Throwable t) {
 			exception = t;
 		} finally {
-			Dust.manageThread((null == exception) ? DustThreadAction.ReleaseSuccess : DustThreadAction.ReleaseFailure, threadAnchor);
+//			Dust.manageThread((null == exception) ? DustThreadAction.ReleaseSuccess : DustThreadAction.ReleaseFailure, threadAnchor);
 
 			Dust.log(null, "Http request: " + pathInfo, "Process time: " + (System.currentTimeMillis() - ts) + " msec",
 					(null == exception) ? "Success" : "error: " + exception);

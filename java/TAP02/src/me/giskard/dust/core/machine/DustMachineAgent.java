@@ -30,10 +30,13 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 
 	static ThreadLocal<DustMachineIdea> THREADS = new ThreadLocal<DustMachineIdea>() {
 		public void set(DustMachineIdea value) {
-//		Dust.log(TOKEN_MISC_TAG_LEVEL_TRACE, "SET thread context", Thread.currentThread(), value);
 			super.set(value);
 		};
 	};
+
+//	static DustMachineIdea SINGLE_THREAD;
+
+//	static boolean multiThread = false;
 
 	static DustMachineHandle hAspUnit;
 	static DustMachineHandle hAspAsp;
@@ -56,7 +59,8 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 	public DustMachineAgent() {
 		Set<DustMachineHandle> threads = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLTHREADS);
 		DustMachineIdea iBootThread = DustMachineBoot.getIdea(threads.iterator().next());
-		THREADS.set(iBootThread);
+		accessThread(DustAccess.Set, iBootThread);
+//		THREADS.set(iBootThread);
 
 		hAspUnit = DustMachineBoot.getTokenHandle(TOKEN_MIND_ASP_UNIT);
 		hAspAsp = DustMachineBoot.getTokenHandle(TOKEN_MIND_ASP_ASPECT);
@@ -75,15 +79,42 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 		hTagStateInSync = DustMachineBoot.getTokenHandle(TOKEN_MISC_TAG_STATE_IN_SYNC);
 	}
 
+	static DustMachineIdea accessThread(DustAccess access, DustMachineIdea iThread) {
+		switch (access) {
+		case Get:
+//			return multiThread ? THREADS.get() : SINGLE_THREAD;
+			return THREADS.get();
+		case Set:
+//			if (multiThread) {
+				THREADS.set(iThread);
+//			} else {
+//				if (null == SINGLE_THREAD) {
+//					SINGLE_THREAD = iThread;
+//				}
+//			}
+			break;
+		case Delete:
+			THREADS.remove();
+			break;
+		default:
+			DustException.wrap(null, "Should not be here!");
+			break;
+		}
+
+		return iThread;
+	}
+
 	static DustMachineIdea getCtx(Object key) {
-		DustMachineIdea it = THREADS.get();
+		DustMachineIdea it = accessThread(DustAccess.Get, null);
+//		DustMachineIdea it = THREADS.get();
 		DustMachineIdea iCtx = DustUtils.simpleGet(it.content, hAttCallStack, 0);
-		return (DustMachineIdea) iCtx.content.get(key);
+		return (null == iCtx) ? null : (DustMachineIdea) iCtx.content.get(key);
 	}
 
 	@Override
 	protected synchronized void manageThread(DustThreadAction action, Object anchor) {
-		DustMachineIdea iThread = THREADS.get();
+		DustMachineIdea iThread = accessThread(DustAccess.Get, null);
+//		DustMachineIdea iThread = THREADS.get();
 		Map anchored;
 
 		switch (action) {
@@ -107,7 +138,8 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 				Set<DustMachineHandle> threads = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLTHREADS);
 				threads.add(hThread);
 
-				THREADS.set(iThread);
+				accessThread(DustAccess.Set, iThread);
+//				THREADS.set(iThread);
 			}
 
 			DustMachineHandle hDlg = DustMachineBoot.getMachineHandle(TOKEN_DUST_ASP_DIALOG);
@@ -131,22 +163,23 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 			iThread.content.put((DustMachineHandle) HANDLE_DUST_ATT_DIALOG, hDlg);
 		}
 			break;
-		case ReleaseSuccess:
-			commitLocalObjects();
-			// NO break
-		case ReleaseFailure: {
-			DustMachineHandle hDlg = access(DustAccess.Delete, null, iThread, HANDLE_DUST_ATT_DIALOG);
-			access(DustAccess.Delete, hDlg, null);
-			access(DustAccess.Delete, iThread.mh, null);
-
-			Set<DustMachineHandle> threads = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLTHREADS);
-			threads.remove(iThread.mh);
-			Set<DustMachineHandle> dialogs = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLDIALOGS);
-			dialogs.remove(hDlg);
-
-			THREADS.remove();
-		}
-			break;
+//		case ReleaseSuccess:
+////			commitLocalObjects();
+//			// NO break
+//		case ReleaseFailure: {
+//			DustMachineHandle hDlg = access(DustAccess.Delete, null, iThread, HANDLE_DUST_ATT_DIALOG);
+//			access(DustAccess.Delete, hDlg, null);
+//			access(DustAccess.Delete, iThread.mh, null);
+//
+//			Set<DustMachineHandle> threads = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLTHREADS);
+//			threads.remove(iThread.mh);
+//			Set<DustMachineHandle> dialogs = DustMachineBoot.getMachineData(TOKEN_DUST_ATT_ALLDIALOGS);
+//			dialogs.remove(hDlg);
+//
+//			accessThread(DustAccess.Delete, iThread);
+////			THREADS.remove();
+//		}
+//			break;
 		}
 	}
 
@@ -157,32 +190,32 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 	static DustMachineIdea resolveHandle(DustHandle h, boolean change) {
 		DustMachineHandle mh = (DustMachineHandle) h;
 
-		if (!running) {
+//		if (!running) {
 			return DustMachineBoot.getIdea(mh);
-		}
-
-		Map<DustMachineHandle, DustMachineIdea> localIdeas = change
-				? DustUtils.safeGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content, SORTEDMAP_CREATOR, hAttUnitObjects)
-				: DustUtils.simpleGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content, hAttUnitObjects);
-		DustMachineIdea idea = (null == localIdeas) ? null : localIdeas.get(mh);
-
-		if (null == idea) {
-			idea = DustMachineBoot.getIdea(mh);
-
-			if (change) {
-				DustMachineIdea copy = new DustMachineIdea(mh);
-				if (null != idea) {
-					DustMachineUtils.loadData(copy, idea);
-				}
-				localIdeas.put(mh, copy);
-
-				Dust.log(null, "*****  Local copy created for", mh);
-
-				idea = copy;
-			}
-		}
-
-		return idea;
+//		}
+//
+//		Map<DustMachineHandle, DustMachineIdea> localIdeas = change
+//				? DustUtils.safeGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content, SORTEDMAP_CREATOR, hAttUnitObjects)
+//				: DustUtils.simpleGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content, hAttUnitObjects);
+//		DustMachineIdea idea = (null == localIdeas) ? null : localIdeas.get(mh);
+//
+//		if (null == idea) {
+//			idea = DustMachineBoot.getIdea(mh);
+//
+//			if (change && multiThread) {
+//				DustMachineIdea copy = new DustMachineIdea(mh);
+//				if (null != idea) {
+//					DustMachineUtils.loadData(copy, idea);
+//				}
+//				localIdeas.put(mh, copy);
+//
+//				Dust.log(null, "*****  Local copy created for", mh);
+//
+//				idea = copy;
+//			}
+//		}
+//
+//		return idea;
 	}
 
 	private Object checkAccess(DustMachineIdea iAgt, DustAccess acess, DustMachineIdea iTarget, DustMachineHandle hAtt,
@@ -202,6 +235,10 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 
 	synchronized DustMachineHandle getUnit(String unitId, boolean createIfMissing) {
 		DustMachineIdea iApp = getCtx(hAttCtxApp);
+		
+		if ( null == iApp ) {
+			Dust.log(null, "Should not be here");
+		}
 
 		DustMachineHandle hUnit = getHandleInt(iApp, hAspUnit, unitId, createIfMissing);
 
@@ -383,7 +420,7 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 		if (null == hRet) {
 			if (createIfMissing) {
 				hRet = DustMachineBoot.getHandle(iUnit, type, id);
-				Dust.log(null, "boot", "Handle created", hRet);
+				Dust.log(null, "boot", "Handle created ", hRet);
 			}
 		} else {
 			if ((null == hRet.type) && (null != type)) {
@@ -428,7 +465,7 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 				if (null == curr) {
 					for (DustHandle ch : CTXS) {
 						DustMachineIdea ci = getCtx(ch);
-						if (ci.content.containsKey(p)) {
+						if ((null != ci) && ci.content.containsKey(p)) {
 							curr = ci;
 							break;
 						}
@@ -454,7 +491,7 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 				}
 					break;
 				case Commit:
-					commitLocalObjects();
+//					commitLocalObjects();
 					return null;
 				}
 			}
@@ -852,30 +889,29 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 		return ret;
 	}
 
-	synchronized void commitLocalObjects() {
-		Map<DustMachineHandle, DustMachineIdea> localObjects = DustUtils.simpleGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content,
-				hAttUnitObjects);
-
-		if (null != localObjects) {
-			for (DustMachineIdea li : localObjects.values()) {
-				DustMachineIdea idea = DustMachineBoot.getIdea(li.mh);
-
-				// should later manage commit IDs and check current to detect collision.
-
-				idea.content.clear();
-				idea.content.putAll(li.content);
-			}
-		}
-	}
+//	synchronized void commitLocalObjects() {
+//		Map<DustMachineHandle, DustMachineIdea> localObjects = DustUtils.simpleGet(getCtx(HANDLE_DUST_ATT_CTX_DLG).content,
+//				hAttUnitObjects);
+//
+//		if (null != localObjects) {
+//			for (DustMachineIdea li : localObjects.values()) {
+//				DustMachineIdea idea = DustMachineBoot.getIdea(li.mh);
+//
+//				// should later manage commit IDs and check current to detect collision.
+//
+//				idea.content.clear();
+//				idea.content.putAll(li.content);
+//			}
+//		}
+//	}
 
 	protected <RetType> RetType notifyAgent(DustHandle hAgent, DustAccess access, DustHandle hMessage) {
 
 		Object agent = optResolveRef(hAgent);
 //		hAgent = (DustHandle) optResolveRef(hAgent);
 		DustAgent agt = access(DustAccess.Get, null, agent, HANDLE_DUST_ATT_AGENT_INSTANCE);
-		DustMachineIdea iThread;
-
-		iThread = THREADS.get();
+		DustMachineIdea iThread = accessThread(DustAccess.Get, null);
+//		DustMachineIdea iThread = THREADS.get();
 
 		try {
 //			DustMachineIdea iApp = getCtx(hAttCtxApp);
@@ -929,7 +965,9 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 			DustException.wrap(e);
 		} finally {
 			DustMachineIdea iCtx = access(DustAccess.Delete, null, iThread, HANDLE_DUST_ATT_CALL_STACK, 0);
-			access(DustAccess.Delete, iCtx.mh, null);
+			if (null != iCtx) {
+				access(DustAccess.Delete, iCtx.mh, null);
+			}
 		}
 
 		return null;
@@ -945,6 +983,8 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 		syncUnits(true);
 
 //	syncUnits(false);
+
+//		commitLocalObjects();
 	}
 
 	public void afterSyncUnits() {
