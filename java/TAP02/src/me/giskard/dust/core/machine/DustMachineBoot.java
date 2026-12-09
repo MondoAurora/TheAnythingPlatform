@@ -19,11 +19,11 @@ import me.giskard.dust.core.utils.DustUtilsFactory;
 public class DustMachineBoot implements DustGenBootConsts, DustUtilsConsts, DustMachine.Provider {
 
 	private static DustMachineIdea iMACHINE;
-	private static String memId;
+	private static DustMachine theMACHINE;
 	
 	static {
 		String launchTime = DustUtils.strTime();
-		memId = "DustMachine." + launchTime + "_" + DustUtils.getNewId(DUST_DEF_ID_BYTES);
+		String memId = "DustMachine." + launchTime + "_" + DustUtils.getNewId(DUST_DEF_ID_BYTES);
 
 		iMACHINE = new DustMachineIdea();
 		DustMachineHandle mh = new DustMachineHandle(iMACHINE, null, null, memId);
@@ -53,7 +53,7 @@ public class DustMachineBoot implements DustGenBootConsts, DustUtilsConsts, Dust
 
 		DustMachineHandle hUnitHandles = HANDLE_MAP.get(TOKEN_DUST_ATT_UNIT_HANDLES);
 
-		iMACHINE.content.put(HANDLE_MAP.get(TOKEN_MIND_ATT_ID), memId);
+		iMACHINE.content.put(HANDLE_MAP.get(TOKEN_MIND_ATT_ID), iMACHINE.mh.id);
 		iMACHINE.content.put(HANDLE_MAP.get(TOKEN_MIND_ATT_TYPE), HANDLE_MAP.get(TOKEN_DUST_ASP_MACHINE));
 		iMACHINE.content.put(hUnitHandles, new TreeMap());
 		iMACHINE.content.put(HANDLE_MAP.get(TOKEN_DUST_ATT_UNIT_OBJECTS), new HashMap());
@@ -189,6 +189,12 @@ public class DustMachineBoot implements DustGenBootConsts, DustUtilsConsts, Dust
 
 	@Override
 	public DustMachine getMachine() {
-		return new DustMachineAgent();
+		synchronized (iMACHINE) {
+			if ( null == theMACHINE) {
+				theMACHINE = new DustMachineAgent();
+			}
+		}
+		
+		return theMACHINE;
 	}
 }

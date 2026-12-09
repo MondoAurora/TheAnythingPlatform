@@ -48,14 +48,14 @@ public class DustMachineUtils implements DustMachineConsts, DustGenHandles_dust_
 		return ret;
 	}
 
-	public static void loadData(DustHandle target, DustHandle from, Iterable<DustHandle> atts) {
-		loadData(DustMachineAgent.resolveHandle((DustMachineHandle) target),
-				DustMachineAgent.resolveHandle((DustMachineHandle) from), atts);
-	}
-
-	public static void loadData(DustMachineIdea target, DustMachineIdea from) {
-		loadData(target, from, null);
-	}
+//	public static void loadData(DustHandle target, DustHandle from, Iterable<DustHandle> atts) {
+//		loadData(DustMachineAgent.resolveHandle((DustMachineHandle) target),
+//				DustMachineAgent.resolveHandle((DustMachineHandle) from), atts);
+//	}
+//
+//	public static void loadData(DustMachineIdea target, DustMachineIdea from) {
+//		loadData(target, from, null);
+//	}
 
 	public static void loadData(DustMachineIdea target, DustMachineIdea from, Iterable<? extends DustHandle> atts) {
 		if ( null == atts ) {
@@ -101,7 +101,7 @@ public class DustMachineUtils implements DustMachineConsts, DustGenHandles_dust_
 		}
 
 		if ( null != atts ) {
-			Map mFrom = DustMachineAgent.resolveHandle((DustMachineHandle) from).content;
+			Map mFrom = DustMachineAgentCtx.resolveHandle((DustMachineHandle) from, false).content;
 
 			if ( 0 == atts.length ) {
 				for (DustHandle a : getAttHandles(from)) {
