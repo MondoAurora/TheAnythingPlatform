@@ -1,0 +1,38 @@
+package gen.app;
+
+import me.giskard.dust.api.Dust;
+import me.giskard.dust.api.DustConsts;
+import me.giskard.dust.api.DustException;
+import me.giskard.dust.api.DustHandle;
+
+@{timestamp}
+
+public class DustGenBootApp implements DustConsts {
+	public DustGenBootApp(String appId) {
+		switch(appId) { @foreach{eApp : appDefs.entrySet()}
+		case "@{eApp.getKey()}" : {
+			@code{ currAppData = eApp.getValue(); }
+// Attributes @foreach{e : currAppData.get("attributes").entrySet()}
+			DustHandle @{e.getKey()} = Dust.getHandle("@{e.getValue()}", DustHandle.PLACEHOLDER);@end{}
+			
+// Ideas @foreach{e : currAppData.get("ideas").entrySet()}
+			DustHandle @{e.getKey()} = Dust.getHandle("@{e.getValue()}", DustHandle.PLACEHOLDER);@end{}
+			
+// Graph actions @foreach{e : currAppData.get("graphActions").entrySet()}
+		// @{e.getKey()} @foreach{access : e.getValue()}
+			Dust.access(DustAccess.@{access.get("cmd")}, @{access.get("val")}, @{access.get("key")}, @{access.get("path")});@end{}
+			@end{}
+			
+// Set unit handler
+			DustHandle hApp = Dust.getHandle(appId, DustHandle.PLACEHOLDER);
+			Dust.access(DustAccess.Set, hApp, null, @{currAppData.get("kCtxApp")}, @{currAppData.get("kAttNode")});
+			Dust.access(DustAccess.Set, @{currAppData.get("kUnitHandlerKey")}, hApp, @{currAppData.get("kUnitHandler")});
+		} break;
+		@end{}
+
+		default:
+			DustException.wrap(null, "Unknown appId parameter", appId);
+		break;
+		}
+	}
+}
