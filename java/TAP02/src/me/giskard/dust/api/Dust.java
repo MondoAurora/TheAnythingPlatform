@@ -1,6 +1,9 @@
 package me.giskard.dust.api;
 
 import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 
 import gen.boot.DustGenBootConsts;
 //import me.giskard.dust.core.machine.DustMachineBoot;
@@ -10,6 +13,37 @@ import me.giskard.dust.core.utils.DustUtils;
 public class Dust implements DustConsts, DustGenBootConsts {
 
 	private static DustMachine MACHINE;
+
+	public static class Log {
+		static final Object[] NO_PARAMS = new Object[] {};
+
+		Date date;
+		DustHandle eventId;
+		Object[] params;
+
+		Log(DustHandle eventId, Object[] params) {
+			date = new Date();
+			this.eventId = eventId;
+			this.params = ((null == params) || (0 == params.length)) ? NO_PARAMS : Arrays.copyOf(params, params.length);
+		}
+
+		@Override
+		public String toString() {
+			return toString(date, eventId, params);
+		}
+
+		public static String toString(DustHandle eventId, Object... params) {
+			return toString(new Date(), eventId, params);
+		}
+
+		public static String toString(Date date, DustHandle eventId, Object... params) {
+			StringBuilder sb = DustUtils.sbAppend(null, ", ", false, (null == date) ? DustUtils.strTime() : DustUtils.strTime(date), eventId);
+			DustUtils.sbAppend(sb, ", ", false, params);
+			return sb.toString();
+		}
+	}
+
+	private static ArrayList<Log> BOOT_LOG = new ArrayList<>();
 
 	public static DustHandle getHandle(String id) {
 		return MACHINE.getHandle(id, null);
@@ -24,9 +58,16 @@ public class Dust implements DustConsts, DustGenBootConsts {
 	}
 
 	public static void log(DustHandle eventId, Object... params) {
-		StringBuilder sb = DustUtils.sbAppend(null, ", ", false, DustUtils.strTime(), eventId);
-		DustUtils.sbAppend(sb, ", ", false, params);
-		System.out.println(sb);
+		if (null == MACHINE) {
+			Log bl = new Log(eventId, params);
+			BOOT_LOG.add(bl);
+//			System.out.println(bl);
+		} else {
+			MACHINE.log(null, eventId, params);
+		}
+//		StringBuilder sb = DustUtils.sbAppend(null, ", ", false, DustUtils.strTime(), eventId);
+//		DustUtils.sbAppend(sb, ", ", false, params);
+//		System.out.println(sb);
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -42,6 +83,12 @@ public class Dust implements DustConsts, DustGenBootConsts {
 		try {
 			DustMachine.Provider mp = createInstance(Class.forName(DUST_BOOT_SYS_CLASS), platform);
 			MACHINE = mp.getMachine();
+			
+			for (Log bl : BOOT_LOG) {
+				MACHINE.log(bl.date, bl.eventId, bl.params);
+			}
+			BOOT_LOG.clear();
+
 			MACHINE.init();
 
 			createInstance(Class.forName(DUST_BOOT_APP_CLASS), appId);
@@ -53,9 +100,14 @@ public class Dust implements DustConsts, DustGenBootConsts {
 			Dust.log(null, "Machine instance created.", appId);
 
 //			DustTest01.testMsg();
-			
+
 			Dust.access(DustAccess.Commit, null, null);
 
+		} catch ( Throwable ex) {
+			for (Log bl : BOOT_LOG) {
+				System.out.println(bl);
+			}
+			BOOT_LOG.clear();
 		} finally {
 			Dust.log(null, "Dust finished", System.currentTimeMillis() - start, "msec.");
 		}

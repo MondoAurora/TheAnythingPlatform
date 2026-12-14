@@ -2,6 +2,7 @@ package me.giskard.dust.core.machine;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -68,6 +69,11 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 	}
 
 	@Override
+	protected void log(Date date, DustHandle eventId, Object... params) {
+		System.out.println(Dust.Log.toString(date, eventId, params));
+	}
+
+	@Override
 	public void init() throws Exception {
 	}
 
@@ -87,7 +93,7 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 			mcIO.syncUnits(true);
 		}
 	}
-	
+
 	@Override
 	protected <RetType> RetType access(DustAccess access, Object val, Object root, Object... path) {
 		Object ret = null;

@@ -145,6 +145,9 @@ public class DustDevGenSourceTokenAgent extends DustAgent implements DustDevCons
 		Collection<DustHandle> bootNodes = Dust.access(DustAccess.Peek, null, null, TOKEN_DEV_ATT_BOOT_NODES);
 
 		if (null != bootNodes) {
+			
+			DustDevGenSourceMvelAgent.test(temp);
+			
 			String pn = "gen.app";
 			String cName = "DustGenBootApp";
 
@@ -176,9 +179,9 @@ public class DustDevGenSourceTokenAgent extends DustAgent implements DustDevCons
 						if (TOKEN_DUST_ASP_IMPLEMENTATION.equals(h.getType().getId())) {
 							DustHandle target = Dust.access(DustAccess.Get, null, h, TOKEN_MISC_ATT_TARGET);
 							DustHandle implPlatform = Dust.access(DustAccess.Get, null, h, TOKEN_DUST_ATT_PLATFORM);
-							
+
 							String key = Dust.access(DustAccess.Get, null, h, TOKEN_MISC_ATT_KEY);
-							if ( key.contains("android")) {
+							if (key.contains("android")) {
 								impl.get(target); // TODO remove
 							}
 
@@ -186,8 +189,9 @@ public class DustDevGenSourceTokenAgent extends DustAgent implements DustDevCons
 								impl.put(target, h);
 							} else {
 								DustHandle currImpl = impl.get(target);
-								
-								DustHandle knownImplPlatform = (null == currImpl) ? null : Dust.access(DustAccess.Get, null, currImpl, TOKEN_DUST_ATT_PLATFORM);
+
+								DustHandle knownImplPlatform = (null == currImpl) ? null
+										: Dust.access(DustAccess.Get, null, currImpl, TOKEN_DUST_ATT_PLATFORM);
 
 								if (nodePlatform != knownImplPlatform) {
 									boolean compat = Dust.access(DustAccess.Check, implPlatform, nodePlatform, TOKEN_MIND_ATT_EXTENDS);

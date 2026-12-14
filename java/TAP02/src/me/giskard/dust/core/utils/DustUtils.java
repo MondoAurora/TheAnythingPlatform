@@ -112,6 +112,12 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 	public static String strTime() {
 		return strTime(new Date());
 	}
+	
+	public static String logToString(Date date, DustHandle eventId, Object... params) {
+		StringBuilder sb = DustUtils.sbAppend(null, ", ", false, (null == date) ? DustUtils.strTime() : DustUtils.strTime(date), eventId);
+		DustUtils.sbAppend(sb, ", ", false, params);
+		return sb.toString();
+	}
 
 	public static String getHash2(String str, String sep) {
 		int hash = str.hashCode();
