@@ -8,5 +8,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry combineaccessrules="false" kind="src" path="/TAP02"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/MontruHealthSandbox"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

@@ -18,6 +18,7 @@ import me.giskard.dust.core.DustConsts.DustAgent;
 import me.giskard.dust.core.machine.DustMachineUtils;
 import me.giskard.dust.core.utils.DustUtils;
 import me.giskard.dust.core.utils.DustUtilsFile;
+import me.giskard.dust.mod.dev.DustDevGenSourceMvelAgent;
 
 @SuppressWarnings("rawtypes")
 public class DustDevGenSourceTokenAgent extends DustAgent implements DustDevConsts {

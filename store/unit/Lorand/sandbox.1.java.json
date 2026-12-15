@@ -35,6 +35,9 @@
 					"giskard.me/dev.1$GenSourceTokenJava": {
 						"giskard.me/dust.1$binary": "me.giskard.dust.core.dev.DustDevGenSourceTokenAgent"
 					},
+					"giskard.me/dev.1$GenSourceMvelJava": {
+						"giskard.me/dust.1$binary": "me.giskard.dust.mod.dev.DustDevGenSourceMvelAgent"
+					},
 					"giskard.me/dev.1$GenSourceBootJava": {
 						"giskard.me/dust.1$binary": "me.giskard.dust.core.dev.DustDevGenSourceBootAgent"
 					},

@@ -178,6 +178,7 @@
 			"attributes": {
 				"giskard.me/dev.1$package": "gen.tokens",
 				"giskard.me/misc.1$path": "../DustJsonApi/src",
+				"giskard.me/misc.1$key": "../../../MontruHealth/java/TAP02MH01/src/gen/app",
 				"giskard.me/misc.1$members": [
 					"giskard.me/mind.1$Unit",
 					"giskard.me/mind.1$Aspect",
