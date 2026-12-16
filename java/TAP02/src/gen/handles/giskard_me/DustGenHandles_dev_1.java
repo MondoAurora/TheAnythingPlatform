@@ -3,10 +3,15 @@ package gen.handles.giskard_me;
 import me.giskard.dust.api.Dust;
 import me.giskard.dust.api.DustHandle;
 
-// Generation timestamp 20261126T102219Z
+// Generation timestamp 20261216T101638Z
 
 public interface DustGenHandles_dev_1 {
+// Aspects
+	DustHandle HANDLE_DEV_ASP_PROJECT = Dust.getHandle("giskard.me/dev.1$Project", DustHandle.PLACEHOLDER);
+	DustHandle HANDLE_DEV_ASP_WORKSPACE = Dust.getHandle("giskard.me/dev.1$Workspace", DustHandle.PLACEHOLDER);
+
 // Attributes
+	DustHandle HANDLE_DEV_ATT_BOOT_IDEAS = Dust.getHandle("giskard.me/dev.1$bootIdeas", DustHandle.PLACEHOLDER);
 	DustHandle HANDLE_DEV_ATT_BOOT_NODES = Dust.getHandle("giskard.me/dev.1$bootNodes", DustHandle.PLACEHOLDER);
 	DustHandle HANDLE_DEV_ATT_BOOT_TOKENS = Dust.getHandle("giskard.me/dev.1$bootTokens", DustHandle.PLACEHOLDER);
 	DustHandle HANDLE_DEV_ATT_CLASSES = Dust.getHandle("giskard.me/dev.1$classes", DustHandle.PLACEHOLDER);

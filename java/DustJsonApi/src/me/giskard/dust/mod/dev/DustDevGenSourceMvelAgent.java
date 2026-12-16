@@ -16,6 +16,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 import me.giskard.dust.core.Dust;
+import me.giskard.dust.core.DustConsts;
 import me.giskard.dust.core.DustConsts.DustAgent;
 import me.giskard.dust.core.dev.DustDevConsts;
 import me.giskard.dust.core.machine.DustMachineUtils;
@@ -24,7 +25,7 @@ import me.giskard.dust.core.utils.DustUtilsFile;
 import me.giskard.dust.mod.mvel.DustExprMvelUtils;
 
 @SuppressWarnings({ "rawtypes", "unchecked" })
-public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConsts {
+public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConsts, DustConsts {
 
 	enum Mode {
 		TAP01Tokens, TAP02Handles, TAP02BootTokens, TAP02AppNodes
@@ -51,16 +52,16 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 	@Override
 	protected void init() throws Exception {
 		super.init();
-		types = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_MISC_ATT_MEMBERS);
-		targetPackage = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_DEV_ATT_PACKAGE);
-		targetPackageNew = targetPackage.replace("tokens", "handles");
-
-		String projectRoot = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_MISC_ATT_PATH);
-		root = new File(new File(projectRoot), targetPackage.replace('.', '/'));
-		rootNew = new File(new File(projectRoot.replace("DustJsonApi", "TAP02")), targetPackageNew.replace('.', '/'));
-
-		DustUtilsFile.ensureDir(root);
-		DustUtilsFile.ensureDir(rootNew);
+//		types = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_MISC_ATT_MEMBERS);
+//		targetPackage = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_DEV_ATT_PACKAGE);
+//		targetPackageNew = targetPackage.replace("tokens", "handles");
+//
+//		String projectRoot = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, TOKEN_MISC_ATT_PATH);
+//		root = new File(new File(projectRoot), targetPackage.replace('.', '/'));
+//		rootNew = new File(new File(projectRoot.replace("DustJsonApi", "TAP02")), targetPackageNew.replace('.', '/'));
+//
+//		DustUtilsFile.ensureDir(root);
+//		DustUtilsFile.ensureDir(rootNew);
 	}
 
 	@Override
@@ -76,14 +77,15 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 		DustHandle data = Dust.access(DustAccess.Peek, null, null, TOKEN_MISC_ATT_DATA);
 
 		if (null != data) {
-			String unit = data.getUnit().getId();
-			String type = data.getType().getId();
-			String name = Dust.access(DustAccess.Peek, null, data, TOKEN_MISC_ATT_KEY);
+			test(null);
+//			String unit = data.getUnit().getId();
+//			String type = data.getType().getId();
+//			String name = Dust.access(DustAccess.Peek, null, data, TOKEN_MISC_ATT_KEY);
 
 //			Dust.access(DustAccess.Delete, null, data, TOKEN_DEV_ATT_TOKEN);
 //			Dust.access(DustAccess.Delete, null, data, TOKEN_MISC_ATT_NAME);
 
-			Dust.access(DustAccess.Set, data, temp, TOKEN_MISC_ATT_DATA, unit, type, name);
+//			Dust.access(DustAccess.Set, data, temp, TOKEN_MISC_ATT_DATA, unit, type, name);
 		}
 
 		Dust.log(TOKEN_MISC_TAG_LEVEL_TRACE, "Source generator received", data);
@@ -96,19 +98,19 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 		return null;
 	}
 
-	public static void test(Map temp) throws Exception {
-		Map<String, Object> tokens = Dust.access(DustAccess.Peek, null, temp, TOKEN_MISC_ATT_DATA);
+	public static void test(Map temps) throws Exception {
+//		Map<String, Object> tokens = Dust.access(DustAccess.Peek, null, temp, TOKEN_MISC_ATT_DATA);
 
-		Dust.log(TOKEN_MISC_TAG_LEVEL_TRACE, "Generate sources from", tokens);
+//		Dust.log(TOKEN_MISC_TAG_LEVEL_TRACE, "Generate sources from", tokens);
 
 //		for (Map.Entry<String, Object> ue : tokens.entrySet()) {
 //			genJava(ue, Mode.TAP01Tokens);
 //			genJava(ue, Mode.TAP02Handles);
 //		}
 
-		Collection<DustHandle> bootTokens = Dust.access(DustAccess.Peek, null, null, TOKEN_DEV_ATT_MACHINE_IMPL,
-				TOKEN_DEV_ATT_BOOT_TOKENS);
-		Map<String, DustHandle> btSort = new TreeMap<String, DustHandle>();
+//		Collection<DustHandle> bootTokens = Dust.access(DustAccess.Peek, null, null, TOKEN_DEV_ATT_MACHINE_IMPL,
+//				TOKEN_DEV_ATT_BOOT_TOKENS);
+//		Map<String, DustHandle> btSort = new TreeMap<String, DustHandle>();
 
 //		if (null != bootTokens) {
 //			String pn = "gen.boot";
@@ -150,14 +152,16 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 //
 //		}
 
-		Collection<DustHandle> bootNodes = Dust.access(DustAccess.Peek, null, null, TOKEN_DEV_ATT_BOOT_NODES);
+//		Collection<DustHandle> bootNodes = Dust.access(DustAccess.Peek, null, null, TOKEN_DEV_ATT_BOOT_NODES);
+		DustHandle hProject = Dust.access(DustAccess.Get, null, null, TOKEN_MISC_ATT_DATA);
+		Collection<DustHandle> bootNodes = Dust.access(DustAccess.Peek, null, hProject, TOKEN_MISC_ATT_MEMBERS);
 
 		if (null != bootNodes) {
-			String pn = "gen.app";
-			String cName = "DustGenBootApp";
+//			String pn = "gen.app";
+//			String cName = "DustGenBootApp";
 
 //			File r = new File("../TAP02Test01/src/gen/app");
-			String targetPath = Dust.access(DustAccess.Get, "../TAP02Test01/src/gen/app", null, TOKEN_MISC_ATT_KEY);
+			String targetPath = Dust.access(DustAccess.Get, null, hProject, TOKEN_MISC_ATT_PATH);
 			File r = new File(targetPath);
 
 			Map<String, Object> appDefs = new TreeMap<>();
@@ -217,12 +221,12 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 					}
 				}
 
-				bootTokens = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, hNode, TOKEN_DEV_ATT_BOOT_TOKENS);
+				Collection<DustHandle> bootTokens = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, hNode, TOKEN_DEV_ATT_BOOT_IDEAS);
 				for (DustHandle hToken : bootTokens) {
 					addToken(hToken, "idea_", ideas, all);
 				}
 
-				Set<String> lines = new TreeSet<String>();
+//				Set<String> lines = new TreeSet<String>();
 				ArrayList<String> actions = new ArrayList<String>();
 
 				Map currAppData = DustUtils.safeGet(appDefs, SORTEDMAP_CREATOR, hNode.getId());
@@ -338,7 +342,8 @@ public class DustDevGenSourceMvelAgent extends DustAgent implements DustDevConst
 //		PrintStream ps = createSrcStream(r, pn, cName, null, Mode.TAP02AppNodes);
 //	public PrintStream createSrcStream(File r, String pn, String cName, String author, Mode mode) throws Exception {
 
-			File f = new File(r, cName + ".java");
+			String cp = DUST_BOOT_APP_CLASS.replace('.', '/');
+			File f = new File(r, cp + ".java");
 			DustUtilsFile.ensureDir(f.getParentFile());
 
 			try (OutputStream os = new FileOutputStream(f)) {

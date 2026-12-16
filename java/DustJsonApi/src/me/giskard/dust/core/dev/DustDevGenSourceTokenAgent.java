@@ -147,7 +147,7 @@ public class DustDevGenSourceTokenAgent extends DustAgent implements DustDevCons
 
 		if (null != bootNodes) {
 			
-			DustDevGenSourceMvelAgent.test(temp);
+//			DustDevGenSourceMvelAgent.test(temp);
 			
 			String pn = "gen.app";
 			String cName = "DustGenBootApp";

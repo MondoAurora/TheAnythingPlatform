@@ -939,6 +939,9 @@
 		{
 			"id": "Lorand/test01$SrcGenMvelMsg",
 			"type": "giskard.me/mind.1$Message",
+			"attributes": {
+				"giskard.me/mind.1$cmd": "giskard.me/dev.1$test"
+			},
 			"relationships": {
 				"giskard.me/mind.1$listeners": {
 					"data": [
@@ -950,6 +953,12 @@
 							"type": "giskard.me/mind.1$Agent"
 						}
 					]
+				},
+				"giskard.me/misc.1$data": {
+					"data": {
+						"id": "Lorand/workspaces/TAP02MH01$TAP02MH01Java",
+						"type": "giskard.me/dev.1$Project"
+					}
 				}
 			}
 		},

@@ -1,0 +1,62 @@
+{
+	"jsonapi": {
+		"version": "1.1"
+	},
+	"data": [
+		{
+			"id": "Lorand/workspaces/TAP02MH01$TAP02MH01Java",
+			"type": "giskard.me/dev.1$Project",
+			"attributes": {
+				"giskard.me/misc.1$path": "/Users/lkedves/work/git/MontruHealth/java/TAP02MH01/src"
+			},
+			"relationships": {
+				"giskard.me/dust.1$platform": {
+					"data": {
+						"id": "giskard.me/dust.1$Java17",
+						"type": "giskard.me/dust.1$Platform"
+					}
+				},
+				"giskard.me/misc.1$members": {
+					"data": [
+						{
+							"meta": {
+								"key": 0
+							},
+							"id": "MontruHealth/TAP02MH01.1$MHJavaClient",
+							"type": "giskard.me/mind.1$Node"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "Lorand/workspaces/TAP02MH01$TAP02MH01Workspace",
+			"type": "giskard.me/dev.1$Workspace",
+			"relationships": {
+				"giskard.me/dust.1$supportedPlatforms": {
+					"data": [
+						{
+							"id": "giskard.me/dust.1$Java17",
+							"type": "giskard.me/dust.1$Platform"
+						}
+					]
+				}
+			}
+		}
+	],
+	"meta": {
+		"count": 2,
+		"unitInfo": {
+			"id": "Lorand/workspaces/TAP02MH01",
+			"type": "giskard.me/mind.1$Unit",
+			"relationships": {
+				"giskard.me/mind.1$author": {
+					"data": {
+						"id": "Lorand/author$LorandKedves",
+						"type": "giskard.me/mind.1$Author"
+					}
+				}
+			}
+		}
+	}
+}

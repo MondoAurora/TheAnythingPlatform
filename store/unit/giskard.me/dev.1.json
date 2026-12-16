@@ -28,6 +28,13 @@
 			"type": "giskard.me/mind.1$Narrative"
 		},
 		{
+			"id": "giskard.me/dev.1$Project",
+			"type": "giskard.me/mind.1$Aspect",
+			"attributes": {
+				"giskard.me/misc.1$key": "TOKEN_DEV_ASP_PROJECT"
+			}
+		},
+		{
 			"id": "giskard.me/dev.1$ScrapeMediaTypes",
 			"type": "giskard.me/mind.1$Message",
 			"attributes": {
@@ -70,6 +77,34 @@
 						"id": "giskard.me/dev.1$WebScraper",
 						"type": "giskard.me/mind.1$Narrative"
 					}
+				}
+			}
+		},
+		{
+			"id": "giskard.me/dev.1$Workspace",
+			"type": "giskard.me/mind.1$Aspect",
+			"attributes": {
+				"giskard.me/misc.1$key": "TOKEN_DEV_ASP_WORKSPACE"
+			}
+		},
+		{
+			"id": "giskard.me/dev.1$bootIdeas",
+			"type": "giskard.me/mind.1$Attribute",
+			"attributes": {
+				"giskard.me/misc.1$key": "TOKEN_DEV_ATT_BOOT_IDEAS"
+			},
+			"relationships": {
+				"giskard.me/mind.1$tags": {
+					"data": [
+						{
+							"id": "giskard.me/mind.1$ColltypeSet",
+							"type": "giskard.me/mind.1$Tag"
+						},
+						{
+							"id": "giskard.me/mind.1$ValtypeHandle",
+							"type": "giskard.me/mind.1$Tag"
+						}
+					]
 				}
 			}
 		},
@@ -277,7 +312,7 @@
 		}
 	],
 	"meta": {
-		"count": 20,
+		"count": 23,
 		"unitInfo": {
 			"id": "giskard.me/dev.1",
 			"type": "giskard.me/mind.1$Unit",

@@ -3,6 +3,8 @@ package me.giskard.dust.core;
 import me.giskard.dust.core.utils.DustUtils;
 
 public interface DustConstsBoot {
+	
+	String DUST_BOOT_APP_CLASS = "gen.app.DustGenBootApp";
 
 	String DUST_CRED_FILE = "credentials.json";
 

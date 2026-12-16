@@ -791,6 +791,27 @@ public class DustGuiSwingBrowserPanel extends DustAgent implements DustGuiSwingB
 				Dust.access(DustAccess.Process, null, hSrcGen);
 
 				break;
+			case "Gen Mvel":
+
+				if (1 == selected.size()) {
+					DustHandle hSel = selected.iterator().next();
+
+					String st = hSel.getType().getId();
+					if ("giskard.me/dev.1$Project".equals(st)) {
+						execCmd("Commit"); // "autosave"
+
+						DustHandle hGenMvel = Dust.getHandle(null, null, "Lorand/test01$SrcGenMvelMsg", DustOptCreate.None);
+						Dust.access(DustAccess.Set, TOKEN_DEV_TAG_CMD_TEST, hGenMvel, TOKEN_MIND_ATT_CMD);
+						Dust.access(DustAccess.Set, hSel, hGenMvel, TOKEN_MISC_ATT_DATA);
+						Dust.access(DustAccess.Process, null, hGenMvel);
+
+						return;
+					} else {
+						JOptionPane.showInputDialog(frm, "Generate MVEL source", "You must select a project");
+					}
+				}
+				
+				break;
 			case "Rollback":
 				Dust.log(TOKEN_MISC_TAG_LEVEL_INFO, "Calling from thread", Thread.currentThread());
 				break;
@@ -932,7 +953,7 @@ public class DustGuiSwingBrowserPanel extends DustAgent implements DustGuiSwingB
 
 		factToolbars.fillToolbar("tbTop", "Rebuild", /* "Load Tokens", */ null, new JLabel("Handle ID:"), tfHandle, "Load Handle", null, "Rollback", "Commit", null,
 				"New Machine");
-		factToolbars.fillToolbar("tbUnit", "Update Units", "Load Unit", null, "Gen Src");
+		factToolbars.fillToolbar("tbUnit", "Update Units", "Load Unit", null, "Gen Src", "Gen Mvel");
 		factToolbars.fillToolbar("tbProp", "New Att", "Drop Att", "Update Value", null, "Drop Val", "Add Val");
 		factToolbars.fillToolbar("tbGraph", new JLabel("Zoom:"), "+", ".", "-", null, "Activate", null, "Random", "Load Refs", "Drop Selected", graphPanel.cbMode,
 				"Load graph", "Save Graph");

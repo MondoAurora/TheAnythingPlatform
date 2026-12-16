@@ -1,9 +1,14 @@
 package gen.tokens.giskard_me;
 
-// Generation timestamp 20261126T102219Z
+// Generation timestamp 20261216T101638Z
 
 public interface DustGenTokens_dev_1 {
+// Aspects
+	String TOKEN_DEV_ASP_PROJECT = "giskard.me/dev.1$Project";
+	String TOKEN_DEV_ASP_WORKSPACE = "giskard.me/dev.1$Workspace";
+
 // Attributes
+	String TOKEN_DEV_ATT_BOOT_IDEAS = "giskard.me/dev.1$bootIdeas";
 	String TOKEN_DEV_ATT_BOOT_NODES = "giskard.me/dev.1$bootNodes";
 	String TOKEN_DEV_ATT_BOOT_TOKENS = "giskard.me/dev.1$bootTokens";
 	String TOKEN_DEV_ATT_CLASSES = "giskard.me/dev.1$classes";
