@@ -342,7 +342,7 @@ public class DustUtils implements DustUtilsConsts {
 		StringBuilder sb = new StringBuilder("handle_");
 		
 		for ( char c : bt.getId().toCharArray() ) {
-			if ( !Character.isJavaIdentifierStart(c) || ( '$' == c )) {
+			if ( !Character.isJavaIdentifierPart(c) || ( '$' == c )) {
 				c = '_';
 			}
 			sb.append(c);

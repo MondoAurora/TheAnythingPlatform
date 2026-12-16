@@ -20,8 +20,12 @@ public class DustGenBootApp implements DustConsts {
 			
 // Graph actions @foreach{e : currAppData.get("graphActions").entrySet()}
 		// @{e.getKey()} @foreach{access : e.getValue()}
-			Dust.access(DustAccess.@{access.get("cmd")}, @{access.get("val")}, @{access.get("key")}, @{access.get("path")});@end{}
+			Dust.access(DustAccess.@{access.get("cmd")}, @{access.get("val")}, @{access.get("idea")}, @{access.get("path")});@end{}
 			@end{}
+			
+// Binaries @foreach{e : currAppData.get("binaries").entrySet()}			
+			Dust.access(DustAccess.Set, "@{e.getValue()}", null, @{currAppData.get("kCtxApp")}, @{currAppData.get("kBinRes")}, @{e.getKey()});@end{}
+			
 			
 // Set unit handler
 			DustHandle hApp = Dust.getHandle(appId, DustHandle.PLACEHOLDER);
