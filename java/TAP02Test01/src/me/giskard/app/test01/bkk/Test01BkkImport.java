@@ -18,7 +18,7 @@ import me.giskard.dust.core.utils.DustUtilsFile;
 public class Test01BkkImport extends DustAgent implements Test01BkkConsts {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 
 		String root = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_ROOT);
 
@@ -157,6 +157,7 @@ public class Test01BkkImport extends DustAgent implements Test01BkkConsts {
 
 		}
 
+		return null;
 	}
 
 }

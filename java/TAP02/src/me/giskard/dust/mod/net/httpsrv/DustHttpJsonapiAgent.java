@@ -30,7 +30,7 @@ public class DustHttpJsonapiAgent extends DustAgent implements DustNetConsts, Du
 //	String infoType;
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 
 		HttpServletResponse response = Dust.access(DustAccess.Peek, null, null, HANDLE_NET_ATT_SRVCALL_RESPONSE);
 
@@ -177,7 +177,7 @@ public class DustHttpJsonapiAgent extends DustAgent implements DustNetConsts, Du
 		}
 		Dust.access(DustAccess.Insert, HANDLE_MIND_TAG_RESULT_ACCEPT, null, HANDLE_DUST_ATT_CTX_MSG, HANDLE_MIND_ATT_TAGS);
 
-//		return HANDLE_MIND_TAG_RESULT_ACCEPT;
+		return HANDLE_MIND_TAG_RESULT_ACCEPT;
 	}
 
 	private void cloneData(Map<DustHandle, Map> dataOut, DustHandle h, Map<DustHandle, Collection<DustHandle>> atts) {

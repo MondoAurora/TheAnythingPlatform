@@ -88,7 +88,7 @@ public class DustHttpServerJetty extends DustAgent implements DustNetConsts // ,
 	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 //		Commands cmd = Commands.info;
 		DustHandle hCmd = Dust.access(DustAccess.Peek, null, null, HANDLE_DUST_ATT_CTX_MSG, HANDLE_MIND_ATT_CMD);
 		
@@ -108,7 +108,7 @@ public class DustHttpServerJetty extends DustAgent implements DustNetConsts // ,
 		HttpServletResponse response = Dust.access(DustAccess.Peek, null, null, HANDLE_NET_ATT_SRVCALL_RESPONSE);
 		if (null == response) {
 			Dust.log(HANDLE_MISC_TAG_LEVEL_ERROR, "no response given");
-			return;
+			return null;
 		}
 
 		response.setContentType(MEDIATYPE_UTF8_HTML);
@@ -164,6 +164,7 @@ public class DustHttpServerJetty extends DustAgent implements DustNetConsts // ,
 
 				out.println(sb.toString());
 		}
+		return null;
 	}
 
 	@Override

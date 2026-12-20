@@ -22,8 +22,8 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 	}
 
 	public static String[] splitId(String id) {
-		if ( null == id ) {
-			return  new String[] { null, null };
+		if (null == id) {
+			return new String[] { null, null };
 		}
 		String[] ii = id.split("\\$");
 		return (1 == ii.length) ? new String[] { null, ii[0] } : ii;
@@ -79,8 +79,7 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 
 		return sb;
 	}
-	
-	
+
 	public static String getPrefix(String strSrc, String pfSep) {
 		int sep = strSrc.lastIndexOf(pfSep);
 		return (-1 == sep) ? strSrc : strSrc.substring(0, sep);
@@ -112,9 +111,10 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 	public static String strTime() {
 		return strTime(new Date());
 	}
-	
+
 	public static String logToString(Date date, DustHandle eventId, Object... params) {
-		StringBuilder sb = DustUtils.sbAppend(null, ", ", false, (null == date) ? DustUtils.strTime() : DustUtils.strTime(date), eventId);
+		StringBuilder sb = DustUtils.sbAppend(null, ", ", false,
+				(null == date) ? DustUtils.strTime() : DustUtils.strTime(date), eventId);
 		DustUtils.sbAppend(sb, ", ", false, params);
 		return sb.toString();
 	}
@@ -129,14 +129,14 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 		return String.format("%02x%s%02x", h1, sep, h2);
 	}
 
-	
 	private static final EnumSet<DustAccess> ACCESS_CREATE = EnumSet.of(DustAccess.Set, DustAccess.Insert);
 
 	public static boolean isCreate(DustAccess acc) {
 		return ACCESS_CREATE.contains(acc);
 	}
 
-	private static final EnumSet<DustAccess> ACCESS_CHANGE = EnumSet.of(DustAccess.Set, DustAccess.Insert, DustAccess.Delete, DustAccess.Reset);
+	private static final EnumSet<DustAccess> ACCESS_CHANGE = EnumSet.of(DustAccess.Set, DustAccess.Insert,
+			DustAccess.Delete, DustAccess.Reset);
 
 	public static boolean isChange(DustAccess acc) {
 		return ACCESS_CHANGE.contains(acc);
@@ -150,7 +150,6 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 		return ret;
 	}
 
-	
 	public static <RetType> RetType simpleGet(Object root, Object... path) {
 		Object curr = root;
 
@@ -212,7 +211,7 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 
 		return ret;
 	}
-	
+
 	public static int safePut(ArrayList arr, int index, Object value, boolean overwrite) {
 		int idx;
 		int s = arr.size();
@@ -238,6 +237,40 @@ public class DustUtils implements DustConsts, DustUtilsConsts {
 
 		return idx;
 	};
+
+	public static <ValType> void visit2(Object val, DustProcessor<ValType, Object> processor, Object key) {
+		DustCollType ct = null;
+
+		if (val instanceof Map) {
+			val = ((Map) val).entrySet();
+			ct = DustCollType.Map;
+		}
+		if (val instanceof Collection) {
+			Collection coll = (Collection) val;
+			if (coll.isEmpty()) {
+				return;
+			}
+
+			if (null == ct) {
+				ct = (val instanceof List) ? DustCollType.Arr : DustCollType.Set;
+			}
+			Object k = -1;
+
+			processor.begin(ct, key, coll.size());
+			for (Object lt : coll) {
+				if (DustCollType.Map == ct) {
+					k = ((Map.Entry) lt).getKey();
+					lt =  ((Map.Entry) lt).getValue();
+				} else {
+					k = (int) k + 1;
+				}
+				visit2(lt, processor, k);
+			}
+			processor.end(ct, key);
+		} else {
+			processor.process((ValType) val, key);
+		}
+	}
 
 	public static <ValType> void visit(Object val, DustProcessor<ValType, Object> processor) {
 		if (val instanceof Map) {

@@ -93,7 +93,7 @@ public class DustGuiSwingVideoPlayerAgent extends DustAgent
 	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 
 //		VideoPanel vp = Dust.access(DustAccess.Peek, null, null, HANDLE_DUST_ATT_CTX_AGT, HANDLE_DUST_ATT_WRAPPEDOBJECT);
@@ -120,6 +120,7 @@ public class DustGuiSwingVideoPlayerAgent extends DustAgent
 			vp.player.seek(d);
 		}
 
+		return null;
 	}
 
 	public static void test(VideoPanel vp) {

@@ -11,7 +11,7 @@ import me.giskard.dust.api.DustHandle;
 public class DustStreamSrcBinaryAgent extends DustAgent implements DustStreamConsts {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 
 		String root = Dust.access(DustAccess.Peek, "", null, HANDLE_STREAM_ATT_ROOTFOLDER);
 
@@ -48,6 +48,7 @@ public class DustStreamSrcBinaryAgent extends DustAgent implements DustStreamCon
 		// HANDLE_MISC_ATT_MEMBERS);
 		// }
 		// }
+		return null;
 
 	}
 

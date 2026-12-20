@@ -8,7 +8,7 @@ import me.giskard.dust.core.utils.DustUtils;
 public class DustMachineIOAgent extends DustAgent implements DustMachineConsts {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle hCmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 		DustHandle hNext = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_NEXT);
 
@@ -43,5 +43,6 @@ public class DustMachineIOAgent extends DustAgent implements DustMachineConsts {
 				Dust.access(DustAccess.Delete, null, hNext, HANDLE_MISC_ATT_TARGET);
 			}
 		}
+		return null;
 	}
 }

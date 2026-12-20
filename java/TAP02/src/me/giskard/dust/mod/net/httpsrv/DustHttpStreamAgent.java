@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import me.giskard.dust.api.Dust;
 import me.giskard.dust.api.DustAgent;
+import me.giskard.dust.api.DustHandle;
 import me.giskard.dust.core.net.DustNetConsts;
 import me.giskard.dust.core.net.DustNetUtils;
 import me.giskard.dust.core.utils.DustUtils;
@@ -18,7 +19,7 @@ import me.giskard.dust.core.utils.DustUtilsFile;
 public class DustHttpStreamAgent extends DustAgent implements DustNetConsts {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		HttpServletResponse response = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_TARGET, HANDLE_NET_ATT_SRVCALL_RESPONSE);
 
 		if (null != response) {
@@ -31,7 +32,7 @@ public class DustHttpStreamAgent extends DustAgent implements DustNetConsts {
 			if (!DustUtilsFile.checkPathBound(path, false)) {
 				response.setStatus(HttpServletResponse.SC_FORBIDDEN);
 				Dust.access(DustAccess.Insert, HANDLE_MIND_TAG_RESULT_REJECT, null, HANDLE_DUST_ATT_CTX_MSG, HANDLE_MIND_ATT_TAGS);
-				return;
+				return null;
 			}
 
 			Collection<Object> roots = Dust.access(DustAccess.Peek, Collections.EMPTY_LIST, null, HANDLE_MISC_ATT_SOURCE);
@@ -69,7 +70,7 @@ public class DustHttpStreamAgent extends DustAgent implements DustNetConsts {
 		}
 
 		Dust.access(DustAccess.Insert, HANDLE_MIND_TAG_RESULT_ACCEPT, null, HANDLE_DUST_ATT_CTX_MSG, HANDLE_MIND_ATT_TAGS);
-//		return HANDLE_MIND_TAG_RESULT_ACCEPT;
+		return HANDLE_MIND_TAG_RESULT_ACCEPT;
 	}
 
 }

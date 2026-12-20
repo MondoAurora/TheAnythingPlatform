@@ -77,21 +77,24 @@ public class DustMachineAgent extends DustMachine implements DustGenBootConsts, 
 	public void init() throws Exception {
 	}
 
-	public void begin() throws Exception {
+	public DustHandle begin() throws Exception {
 		access(DustAccess.Set, this, null, HANDLE_DUST_ATT_CTX_APP, HANDLE_DUST_ATT_AGENT_INSTANCE);
 
 		mcIO.syncUnits(true);
 
 		running = true;
+		
+		return null;
 	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 
 		if (HANDLE_MISC_CMD_SYNCUNITS.equals(cmd)) {
 			mcIO.syncUnits(true);
 		}
+		return null;
 	}
 
 	@Override

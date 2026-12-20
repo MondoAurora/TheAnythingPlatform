@@ -13,7 +13,7 @@ import me.giskard.dust.core.utils.DustUtilsJsonApi;
 public class DustStreamJsonApiSerializerAgent extends DustAgent implements DustStreamConsts {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle unit = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_TARGET);
 		DustHandle cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 
@@ -44,5 +44,6 @@ public class DustStreamJsonApiSerializerAgent extends DustAgent implements DustS
 				DustUtilsJsonApi.storeUnit(unit, os);
 			}
 		}
+		return null;
 	}
 }

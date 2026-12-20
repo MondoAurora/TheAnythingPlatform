@@ -34,7 +34,7 @@ public class DustExprMvelAgent extends DustAgent implements DustExprMvelConsts {
 	MvelConn conn = new MvelConn();
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		
 		data.put("Dust", conn);
 		
@@ -58,7 +58,7 @@ public class DustExprMvelAgent extends DustAgent implements DustExprMvelConsts {
 		
 		Dust.access(DustAccess.Set, sb.toString(), hTarget, HANDLE_TEXT_ATT_TEXT);
 
-		// TODO Auto-generated method stub
+		return null;
 	}
 
 	private void addEnum(Map data, Class<? extends Enum> enumClass) {

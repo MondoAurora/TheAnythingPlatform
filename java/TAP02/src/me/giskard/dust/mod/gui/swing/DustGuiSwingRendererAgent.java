@@ -117,7 +117,7 @@ public class DustGuiSwingRendererAgent extends DustAgent implements DustGuiSwing
 	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 		DustHandle hComp = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_TARGET);
 
@@ -126,6 +126,7 @@ public class DustGuiSwingRendererAgent extends DustAgent implements DustGuiSwing
 		} else {
 			Dust.log(HANDLE_MISC_TAG_LEVEL_INFO, getClass().getName(), "called with", cmd);
 		}
+		return null;
 	}
 
 	public void showNotification(String id, Object src, int type, String msg) {

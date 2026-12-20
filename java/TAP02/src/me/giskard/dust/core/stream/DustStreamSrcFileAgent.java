@@ -41,7 +41,7 @@ public class DustStreamSrcFileAgent extends DustAgent implements DustStreamConst
 //	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 
 		String root = Dust.access(DustAccess.Peek, defRoot, null, HANDLE_STREAM_ATT_ROOTFOLDER);
 		File r = getRootFolder(root);
@@ -128,6 +128,7 @@ public class DustStreamSrcFileAgent extends DustAgent implements DustStreamConst
 				Dust.access(DustAccess.Delete, null, hNext, HANDLE_MISC_ATT_KEY);
 			}
 		}
+		return null;
 	}
 
 	protected File getRootFolder(String root) {

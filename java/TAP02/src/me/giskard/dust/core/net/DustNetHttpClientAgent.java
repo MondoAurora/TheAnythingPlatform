@@ -131,13 +131,14 @@ public class DustNetHttpClientAgent extends DustAgent implements DustNetConsts {
 	}
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		DustHandle cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 
 		if ( HANDLE_MISC_TAG_CMD_LOAD.equals(cmd) ) {
 //			queue.optEnqueue();
 			dowload(enqueueParams());
 		}
+		return null;
 	}
 	
 	public Map enqueueParams() {

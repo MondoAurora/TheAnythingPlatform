@@ -23,7 +23,7 @@ public class DustHttpGeneralServiceAgent extends DustAgent
 		implements DustNetConsts, DustStreamConsts, DustUtilsConstsJson {
 
 	@Override
-	public void process() throws Exception {
+	public DustHandle process() throws Exception {
 		HttpServletResponse response = Dust.access(DustAccess.Peek, null, null, HANDLE_NET_ATT_SRVCALL_RESPONSE);
 
 		DustHandle hCmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
@@ -37,7 +37,7 @@ public class DustHttpGeneralServiceAgent extends DustAgent
 			DustStreamUtils.copyStream(is, out);
 			out.close();
 
-			return;
+			return null;
 		}
 
 		if (null != response) {
@@ -136,7 +136,7 @@ public class DustHttpGeneralServiceAgent extends DustAgent
 		}
 		Dust.access(DustAccess.Insert, HANDLE_MIND_TAG_RESULT_ACCEPT, null, HANDLE_DUST_ATT_CTX_MSG, HANDLE_MIND_ATT_TAGS);
 
-//		return HANDLE_MIND_TAG_RESULT_ACCEPT;
+		return HANDLE_MIND_TAG_RESULT_ACCEPT;
 	}
 
 }

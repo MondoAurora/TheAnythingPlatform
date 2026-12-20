@@ -18,8 +18,8 @@ public interface DustMachineNarrative extends DustMachineConsts {
 	public class Compare extends ChainAgent {
 
 		@Override
-		public void process() throws Exception {
-			// TODO Auto-generated method stub
+		public DustHandle process() throws Exception {
+			return null;
 		}
 
 		public static boolean isDifferent(DustHandle hDiff) {
@@ -101,7 +101,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 		}
 
 		@Override
-		public void process() throws Exception {
+		public DustHandle process() throws Exception {
 			String cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 //			Map params = new HashMap();
 
@@ -132,6 +132,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 
 				}
 			}
+			return null;
 		}
 	}
 
@@ -144,7 +145,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 		}
 
 		@Override
-		public void process() throws Exception {
+		public DustHandle process() throws Exception {
 			DustHandle target = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_TARGET);
 			DustHandle source = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_SOURCE);
 //			Collection path = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_REFPATH);
@@ -194,6 +195,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 				}
 			}
 
+			return null;
 		}
 	}
 
@@ -206,7 +208,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 		}
 
 		@Override
-		public void process() throws Exception {
+		public DustHandle process() throws Exception {
 			String cmd = Dust.access(DustAccess.Peek, null, null, HANDLE_MIND_ATT_CMD);
 
 			Object data = Dust.access(DustAccess.Peek, null, null, HANDLE_MISC_ATT_DATA);
@@ -241,6 +243,7 @@ public interface DustMachineNarrative extends DustMachineConsts {
 					Dust.access(DustAccess.Commit, null, hNext);
 				}
 			}
+			return null;
 		}
 	}
 }
